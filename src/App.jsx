@@ -252,7 +252,7 @@ export default function App() {
     <main key={String(stacked)} data-expanded={expanded || undefined} ref={stage} className={stacked ? "stack" : expanded ? "expanded" : dragging ? "dragging" : ""} aria-label={stacked ? "All cards" : "Portfolio carousel. Drag or use the arrow keys."}>
       {slides.map(([name,ink,project],i) => i === 0 ?
         <header className="item intro" key={name} data-index={i}>
-          <h1>Faraz Khalid</h1><p>Software Developer</p>
+          <h1>Faraz Khalid</h1><p>Full-Stack Software Developer</p>
         </header> : project ?
         <article key={name} className={expanded === i ? "item project-card open" : "item project-card"} data-index={i}>
           {!stacked && <button className="poster" data-index={i} style={{background:ink}}
@@ -264,21 +264,38 @@ export default function App() {
             <Poster index={i}/>
           </button>}
           {(stacked || expanded === i) && (
-            <section className="project" aria-labelledby={`title-${i}`}>
+            <section className="project" style={{'--card-color':ink}} aria-labelledby={`title-${i}`}>
               <header>
-                {project.type} / {String(i).padStart(3,'0')}
+                <span>
+                  {project.employerUrl ? (
+                    <a href={project.employerUrl} target="_blank" rel="noopener noreferrer">{project.type} ↗</a>
+                  ) : project.type} / {String(i).padStart(3,'0')}
+                </span>
                 {!stacked && <button aria-label="Close project" onClick={() => setExpanded(false)}>×</button>}
               </header>
-              <h2 id={`title-${i}`}>{name}</h2>
-              {project.subtitle && <p>{project.subtitle}</p>}
-              <ul>
-                {project.points.map(point => <li key={point}>{point}</li>)}
-              </ul>
-              <nav>
+              <h2 id={`title-${i}`}>{project.institution ?? name}</h2>
+              {project.subtitle && <p>{project.subtitle}
+                {project.dates && <small className="dates">{project.dates}</small>}
+              </p>}
+              <div className="details">
+                {project.dissertation && <h3>Dissertation<em>{project.dissertation}</em></h3>}
+                {project.skills ? <dl className="skills">
+                  {project.skills.map(([category, tools]) => (
+                    <div key={category}>
+                      <dt>{category}</dt>
+                      <dd>{tools}</dd>
+                    </div>
+                  ))}
+                </dl> : <ul>
+                  {project.points.map(point => <li key={point}>{point}</li>)}
+                </ul>}
+              </div>
+              {project.aLevels && <div className="qualifications"><strong>A levels</strong> {project.aLevels}</div>}
+              {project.links && <nav>
                 {project.links.map(([label, url]) => (
                   <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>
                 ))}
-              </nav>
+              </nav>}
             </section>
           )}
         </article> : stacked ?
