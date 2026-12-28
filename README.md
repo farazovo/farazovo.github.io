@@ -6,7 +6,7 @@ This React and Vite site runs at [farazovo.github.io](https://farazovo.github.io
 
 Use Node.js 24 to match the deployment workflow. Run `npm ci` to install dependencies, then `npm run dev` to start Vite.
 
-Edit `src/projects.json` to add or update projects. A project with `"github": null` displays “GitHub TBA”. Images and the CV live in `public/` and keep their existing URLs.
+Start the new layout in src/App.jsx and add styles in src/style.css.
 
 Run `npm run build` followed by `npm run preview` to check the production build.
 
